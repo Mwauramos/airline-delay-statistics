@@ -1,8 +1,8 @@
-# Report moved
+# Statistical analysis report
 
-The current computed report is [`analysis.html`](analysis.html), rendered from [`analysis.qmd`](analysis.qmd). It replaces this earlier exploratory report, whose figures and estimates used a different model specification.
+Read the [current statistical analysis](analysis.html). The report is generated from [`analysis.qmd`](analysis.qmd).
 
-Render the current report from the project root with:
+To rebuild the report from the project root, run:
 
 ```powershell
 quarto render reports/analysis.qmd
