@@ -5,3 +5,10 @@ data/processed/
 .Rhistory
 .RData
 renv/library/
+
+# Superseded first-pass exploratory analysis and outputs
+analysis/02_statistical_analysis.R
+analysis/prepare_data.R
+reports/figures/
+reports/tables/adjusted_odds_ratios.csv
+reports/tables/delay_rates_*.csv

@@ -10,17 +10,9 @@ A reproducible statistical analysis of departure delays for flights leaving New 
 - In seeded five-fold date-held-out validation, mean AUC was 0.711 for the full model and 0.679 for the schedule-only model; mean Brier scores were 0.1555 and 0.1608. These are validation results, separate from in-sample model fit.
 - Date-cluster bootstrap rates (2,000 replicates, seed 2026) were EWR 25.32% (95% interval 23.99–26.66%), JFK 21.34% (20.09–22.52%), and LGA 19.50% (18.22–20.87%). Paired differences were JFK–EWR −3.98 points (−4.81 to −3.19), LGA–EWR −5.82 (−6.65 to −4.96), and JFK–LGA +1.84 (+1.03 to +2.62).
 
-## Visuals
+## Report and results
 
-**Monthly pattern**
-
-![Monthly 15-minute departure delay rates with Wilson 95% intervals](reports/figures/monthly_departure_delay_rate.png)
-
-**Origin airport comparison**
-
-![Unadjusted departure delay rates by origin airport with Wilson 95% intervals](reports/figures/delay_rates_by_origin.png)
-
-The adjusted model table is available at `reports/tables/airport_model_hour_bands.csv`. It uses scheduled-hour bands and is the current model result; the older exploratory script and report below are retained for now and should not be cited as the final analysis.
+The [rendered report](reports/analysis.html) presents the adjusted airport model, paired date-cluster bootstrap intervals, and date-held-out validation. Supporting result tables are in `reports/tables/`.
 
 ## Data and scope
 
@@ -31,12 +23,11 @@ This is a one-year, three-airport dataset. The seasonal comparison is within 201
 ## Methods
 
 - Outcome: departure delay of at least 15 minutes.
-- Date-cluster bootstrap intervals for descriptive rates and paired airport differences are planned (2,000 replicates, seeded); these results are not yet available.
-- Logistic regression adjusted for carrier, origin, month, scheduled hour, log-transformed distance, temperature, precipitation, wind speed, and visibility.
-- Standard errors clustered by departure date; Benjamini–Hochberg adjustment for carrier contrast p-values.
-- Model fit is reported in-sample and should not be interpreted as held-out predictive performance.
+- Descriptive airport rates and paired differences use percentile intervals from 2,000 date-cluster bootstrap replicates; seed stability and analytic cross-checks are recorded in the result tables.
+- Logistic regression adjusted for carrier, origin, month, scheduled-hour band, log-transformed distance, temperature, precipitation, wind speed, and visibility.
+- Regression standard errors are clustered by departure date. Validation keeps each date within a single fold and reports held-out AUC and Brier scores.
 
-See [`documentation/analysis-plan.md`](documentation/analysis-plan.md) for the analysis decisions. Render [`reports/analysis.qmd`](reports/analysis.qmd) for the current report. The primary model, date-held-out validation, and bootstrap are in `analysis/01_airport_model.R`, `analysis/02_validation.R`, and `analysis/03_cluster_bootstrap.R`.
+See [`documentation/analysis-plan.md`](documentation/analysis-plan.md) for the analysis decisions and [`reports/analysis.qmd`](reports/analysis.qmd) for the report source. The primary model, date-held-out validation, and bootstrap are in `analysis/01_airport_model.R`, `analysis/02_validation.R`, and `analysis/03_cluster_bootstrap.R`.
 
 ## Reproduce
 
