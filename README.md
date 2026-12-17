@@ -14,6 +14,18 @@ A reproducible statistical analysis of departure delays for flights leaving New 
 
 The [rendered report](reports/analysis.html) presents the adjusted airport model, paired date-cluster bootstrap intervals, and date-held-out validation. Supporting result tables are in `reports/tables/`.
 
+### Bootstrap airport delay rates
+
+![Airport delay rates with 95% date-cluster bootstrap intervals](reports/visuals/airport_delay_rates_bootstrap.png)
+
+### Paired airport differences
+
+![Paired differences in airport delay rates with 95% date-cluster bootstrap intervals](reports/visuals/airport_rate_differences_bootstrap.png)
+
+### Date-held-out validation
+
+![AUC and Brier score for the full and schedule-only models across five held-out date folds](reports/visuals/date_held_out_validation.png)
+
 ## Data and scope
 
 The project uses `nycflights13` version 1.0.2: 336,776 flights departing EWR, JFK, or LGA during 2013, plus hourly weather and reference tables. See [`documentation/data-source.md`](documentation/data-source.md) for provenance, license, retrieval details, and checksum.
@@ -38,6 +50,7 @@ Rscript analysis/01_airport_model.R
 Rscript analysis/02_validation.R
 Rscript analysis/03_cluster_bootstrap.R
 quarto render reports/analysis.qmd
+python analysis/04_make_visuals.py
 ```
 
-The scripts use the project `renv` library and `nycflights13` package. The bootstrap outputs include a second-seed stability check, an analytic cross-check, and a small-data equivalence check. Raw source data are excluded from Git. See the data-source notes for provenance.
+The R scripts use the project `renv` library and `nycflights13` package. The visualization script requires Python with `pandas`, `numpy`, and `matplotlib`. The bootstrap outputs include a second-seed stability check, an analytic cross-check, and a small-data equivalence check. Raw source data are excluded from Git. See the data-source notes for provenance.
