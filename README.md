@@ -1,5 +1,7 @@
 # NYC Flight Departure Delay Analysis
 
+[Read the Quarto report](https://mwauramos.github.io/airline-delay-statistics/) · [Inspect the report source](reports/analysis.qmd) · [Review the validation code](analysis/02_validation.R)
+
 A reproducible statistical analysis of departure delays for flights leaving New York City airports in 2013. The project asks how carrier and origin airport are associated with delays of 15 minutes or more after accounting for season, scheduled departure time, distance, and weather.
 
 ## Findings at a glance
